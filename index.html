@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yogesh Bhoite portfolio</title>
+<meta name="claude:search" content="Personal portfolio of a business analyst in manufacturing IT and Industry 4.0. Bold condensed headings, orange accents on a warm off-white ground, a scrolling skills strip, a black stats bar, numbered project cards with expandable case studies, sample deliverables, a career timeline and a skills grid. Similar to a modern personal developer or product portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#efe9e1,#121110);--bg2:light-dark(#f7f3ee,#1a1918);--ink:light-dark(#121212,#f1ece6);--mute:light-dark(#5e5852,#a8a098);
+--line:light-dark(#d9d0c5,#2e2b28);--card:light-dark(#faf8f5,#1c1b19);--chip:light-dark(#e9e3db,#2a2826);
+--or:#ff6b1a;--ort:light-dark(#e2550a,#ff8a45);--blk:#121212;--fnum:light-dark(#ebe5dd,#242220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;margin:0;line-height:.95;letter-spacing:.01em}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit}b,strong{font-weight:600}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.eye{font:400 13px/1.4 "Space Mono",monospace;color:var(--ort);display:flex;align-items:center;gap:12px;margin-bottom:18px;text-transform:uppercase}
+.eye::before{content:"";width:36px;height:1px;background:var(--or);flex:none}
+h2{font-size:clamp(52px,8vw,96px);margin-bottom:28px}
+h2 span{color:var(--mute)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+header.top .wrap{display:flex;align-items:center;gap:22px;min-height:64px}
+.logo{font:400 30px/1 "Bebas Neue",sans-serif;text-decoration:none;letter-spacing:.08em;margin-right:auto}
+.logo i{font-style:normal;color:var(--or)}
+.navl{display:flex;gap:22px;overflow-x:auto}
+.navl a{font:400 13px "Space Mono",monospace;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:20px 0}
+.navl a:hover,.navl a:focus-visible{color:var(--ort)}
+.icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);flex:none}
+.icon svg{width:18px;height:18px}
+
+/* hero */
+.hero{padding-top:clamp(24px,4vw,48px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.name{font-size:clamp(78px,12vw,150px);line-height:.86}
+.name span{color:var(--or)}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);margin:22px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:4px;text-decoration:none;font:600 15px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink)}
+.btn.o{background:var(--or);border-color:var(--or);color:#140800}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.icon:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.panel{background:#151413;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.panel svg{display:block;width:100%;height:auto}
+
+/* marquee */
+.mq{background:var(--or);color:#140800;overflow:hidden;padding:14px 0;margin-top:clamp(40px,6vw,72px)}
+.mq .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{font:400 22px/1 "Bebas Neue",sans-serif;letter-spacing:.06em;white-space:nowrap;padding:0 26px;position:relative}
+.mq span::after{content:"·";position:absolute;right:-4px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq .tr{animation:none}html{scroll-behavior:auto}.btn:hover{transform:none}}
+
+/* stats */
+.stats{background:var(--blk);color:#f3eee8;padding:clamp(28px,4vw,44px) max(5vw,16px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats div{padding:4px 22px;border-left:1px solid #34312e}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats strong{display:block;font:400 clamp(46px,6vw,68px)/1 "Bebas Neue",sans-serif}
+.stats strong i{font-style:normal;color:var(--or)}
+.stats span{font:400 12px/1.4 "Space Mono",monospace;text-transform:uppercase;color:#a9a199;display:block;margin-top:8px}
+
+/* story */
+.story .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.story h2{margin:0}
+.story p{font-size:18px}
+.story p b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px;line-height:1.45}
+.facts b{display:block;font:400 13px "Space Mono",monospace;color:var(--ort);text-transform:uppercase;margin-bottom:4px}
+
+/* work */
+.work{background:var(--bg2)}
+.proj{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,3vw,36px);margin-bottom:18px;overflow:hidden}
+.proj .n{position:absolute;right:20px;top:6px;font:400 clamp(70px,9vw,110px)/1 "Bebas Neue",sans-serif;color:var(--fnum);pointer-events:none}
+.proj .st{font:400 13px "Space Mono",monospace;color:var(--ort);text-transform:uppercase;margin-bottom:10px;position:relative}
+.proj h3{font-size:clamp(32px,4vw,44px);margin-bottom:12px;position:relative}
+.proj p{color:var(--mute);position:relative}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.tags span{font:400 12px "Space Mono",monospace;padding:5px 10px;border:1px solid var(--line);background:var(--chip);border-radius:3px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 44px;margin-bottom:6px}
+.kpis strong{display:block;font:400 40px/1 "Bebas Neue",sans-serif;color:var(--or)}
+.kpis span{font-size:14px;color:var(--mute)}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;font:400 13px "Space Mono",monospace;color:var(--ort);text-transform:uppercase;list-style:none;min-height:44px;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"↓"}details[open] summary::after{content:"↑"}
+summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:8px}
+.cs h4{font:400 13px "Space Mono",monospace;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.cs ul{margin:0 0 14px;padding-left:18px}.cs li{margin-bottom:4px}
+.cs p{color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:14px;line-height:1.35}
+.flow div{background:var(--chip);border-radius:4px;padding:10px}
+.flow b{display:block;font:400 20px/1 "Bebas Neue",sans-serif;margin-bottom:3px}
+.flow .hl{background:var(--or);color:#140800}
+.ladder{display:grid;gap:6px;font-size:14px}
+.ladder div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;align-items:center}
+.ladder b{font:400 22px/1 "Bebas Neue",sans-serif;color:var(--ort);text-align:right}
+.ladder span{background:var(--chip);border-radius:4px;padding:8px 10px}
+.mx{display:grid;grid-template-columns:6em repeat(2,minmax(0,1fr));gap:6px;font-size:14px;line-height:1.35}
+.mx div{background:var(--chip);border-radius:4px;padding:10px}
+.mx .h{background:none;font:400 12px "Space Mono",monospace;text-transform:uppercase;color:var(--mute);padding:4px 0}
+.mx b{display:block;font:400 24px/1 "Bebas Neue",sans-serif}
+.mx .a{background:var(--blk);color:#f3eee8}
+.mx .a b{color:var(--or)}
+.small{font-size:14px;color:var(--mute)}
+
+/* samples */
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sm{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.sm .st{font:400 12px "Space Mono",monospace;color:var(--ort);text-transform:uppercase;margin-bottom:8px}
+.sm h3{font-size:30px;margin-bottom:14px}
+.sm code{display:block;white-space:pre-wrap;font:13.5px/1.65 "Space Mono",monospace;background:var(--chip);border-left:3px solid var(--or);padding:14px;margin-top:10px}
+.sm svg{width:100%;height:auto;display:block;color:var(--ink)}
+.bars{display:grid;gap:12px}
+.bars .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px}
+.bars .r b{font:400 24px/1 "Bebas Neue",sans-serif;color:var(--ort)}
+.bars .t{grid-column:1/-1;height:4px;background:var(--line)}
+.bars .t i{display:block;height:100%;background:var(--or)}
+.bars small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.bars .tot b{font-size:34px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:400 12px "Space Mono",monospace;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--ink)}
+.pass{color:#1f8a4c;font-weight:600}.fail{color:var(--ort);font-weight:600}
+.wide{grid-column:1/-1}
+
+/* career */
+.tl{border-left:2px solid var(--or);margin-left:6px;padding-left:clamp(20px,3vw,36px);display:grid;gap:34px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:calc(-1 * clamp(20px,3vw,36px) - 7px);top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--or)}
+.job .d{font:400 13px "Space Mono",monospace;color:var(--ort);text-transform:uppercase}
+.job h3{font-size:clamp(30px,3.4vw,40px);margin:6px 0 2px}
+.job .c{color:var(--mute);margin-bottom:10px}
+.job ul{margin:0;padding-left:18px;max-width:72ch}.job li{margin-bottom:4px}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.nums div{padding:26px 20px 26px 0;border-bottom:1px solid var(--line)}
+.nums strong{display:block;font:400 clamp(56px,7vw,84px)/1 "Bebas Neue",sans-serif;color:var(--or)}
+.nums span{font:400 13px/1.5 "Space Mono",monospace;text-transform:uppercase;color:var(--mute)}
+
+/* stack */
+.stk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stk div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.stk small{font:400 11px "Space Mono",monospace;text-transform:uppercase;color:var(--ort);letter-spacing:.04em}
+.stk b{display:block;font:400 26px/1.05 "Bebas Neue",sans-serif;font-weight:400;margin:8px 0 6px}
+.stk span{font-size:14px;color:var(--mute);line-height:1.45;display:block}
+
+/* contact */
+.contact{background:var(--blk);color:#f3eee8}
+.contact h2{font-size:clamp(80px,13vw,170px);margin-bottom:22px}
+.contact h2 span{color:var(--or)}
+.contact p{color:#bdb5ad;font-size:19px}
+.mail{display:inline-block;font:400 clamp(16px,2.2vw,22px) "Space Mono",monospace;color:#f3eee8;margin:10px 0 28px;word-break:break-all}
+.contact .btn{border-color:#f3eee8;color:#f3eee8}
+.contact .btn.o{color:#140800;border-color:var(--or)}
+.foot{border-top:1px solid #2e2b28;margin-top:56px;padding-top:22px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font:400 12px "Space Mono",monospace;text-transform:uppercase;color:#8d857d}
+
+@media(max-width:960px){.hero .wrap,.story .wrap{grid-template-columns:minmax(0,1fr)}.stk{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.stats div:nth-child(3){border-left:0;padding-left:0}.cs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.navl{display:none}.sgrid,.facts{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.stk{grid-template-columns:minmax(0,1fr)}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:400 11px "Space Mono",monospace;text-transform:uppercase;color:var(--mute);padding-top:3px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<a class="logo" href="#hero">YB<i>.</i></a>
+<nav class="navl" aria-label="Sections">
+<a href="#story">About</a><a href="#work">Work</a><a href="#samples">Samples</a><a href="#career">Career</a><a href="#stack">Stack</a><a href="#contact">Contact</a>
+</nav>
+<a class="icon" href="https://linkedin.com/in/yogesh-bhoite1" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg></a>
+</div></header>
+
+<section id="hero" class="hero band" style="padding-bottom:0">
+<div class="wrap">
+<div>
+<div class="eye">Business Analyst · Maharashtra, India · 2026</div>
+<h1 class="name">Yogesh<br><span>Bhoite</span></h1>
+<p class="lead">Turning shop-floor problems into requirements developers can build: connected machines, warehouse, quality and production planning.</p>
+<div class="btns"><a class="btn o" href="#work">View work</a><a class="btn" href="#contact">Let's connect</a></div>
+</div>
+<div class="panel">
+<svg viewBox="0 0 600 440" role="img" aria-label="Shop-floor machines (Fanuc CNC, robotic cell, press brake) send data over FOCAS and OPC-UA to an edge gateway, which publishes over MQTT to an OEE dashboard that raises an Andon alert">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232120"/><stop offset="1" stop-color="#151413"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d5955"/><stop offset="1" stop-color="#34312e"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb2b8"/><stop offset="1" stop-color="#55666c"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2725"/><stop offset="1" stop-color="#1b1918"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6b1a" stop-opacity=".55"/><stop offset="1" stop-color="#ff6b1a" stop-opacity="0"/></radialGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6b1a"/></marker>
+</defs>
+<rect width="600" height="440" fill="url(#sk)"/>
+<g stroke="#2a2826" stroke-width="1"><path d="M0 60H600M0 120H600M0 180H600M0 240H600M100 0V320M200 0V320M300 0V320M400 0V320M500 0V320"/></g>
+<rect y="320" width="600" height="120" fill="url(#fl)"/>
+<path d="M0 320H600" stroke="#3a3633"/>
+<path d="M60 440L150 320M240 440L260 320M420 440L380 320M560 440L480 320" stroke="#262321"/>
+<!-- data lines -->
+<g fill="none" stroke="#ff6b1a" stroke-width="1.6" stroke-dasharray="5 6" opacity=".85">
+<path d="M110 236C118 206 196 196 240 190"/>
+<path d="M290 262C294 236 294 214 292 194"/>
+<path d="M462 244C454 214 372 200 344 192"/>
+</g>
+<!-- CNC -->
+<ellipse cx="114" cy="336" rx="86" ry="8" fill="#0d0c0b"/>
+<rect x="44" y="234" width="146" height="100" rx="4" fill="url(#st)"/>
+<rect x="44" y="234" width="146" height="5" rx="2" fill="#7a7570"/>
+<rect x="56" y="250" width="80" height="60" rx="2" fill="url(#gl)"/>
+<path d="M56 250h80v12H56z" fill="#fff" opacity=".18"/>
+<rect x="146" y="248" width="34" height="68" rx="2" fill="#242220"/>
+<rect x="151" y="254" width="24" height="16" fill="#ff6b1a" opacity=".85"/>
+<g fill="#8a847e"><circle cx="157" cy="282" r="3.5"/><circle cx="168" cy="282" r="3.5"/><circle cx="157" cy="294" r="3.5"/><circle cx="168" cy="294" r="3.5"/></g>
+<rect x="40" y="330" width="154" height="6" fill="#0d0c0b"/>
+<rect x="178" y="186" width="5" height="48" fill="#5d5955"/>
+<circle cx="180" cy="178" r="22" fill="url(#glow)"/>
+<rect x="171" y="162" width="18" height="10" rx="1" fill="#2f8f5b"/>
+<rect x="171" y="173" width="18" height="10" rx="1" fill="#ff6b1a"/>
+<!-- robot -->
+<ellipse cx="290" cy="336" rx="50" ry="7" fill="#0d0c0b"/>
+<rect x="260" y="306" width="60" height="28" rx="3" fill="url(#st)"/>
+<path d="M290 306L304 262L344 246" fill="none" stroke="#4a4642" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 306L304 262L344 246" fill="none" stroke="#8a847e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="304" cy="262" r="9" fill="#242220" stroke="#8a847e"/><circle cx="290" cy="306" r="9" fill="#242220" stroke="#8a847e"/>
+<path d="M344 246L358 264" stroke="#8a847e" stroke-width="6" stroke-linecap="round"/>
+<circle cx="362" cy="270" r="16" fill="url(#glow)"/><circle cx="362" cy="270" r="4" fill="#ffd2b0"/>
+<!-- press -->
+<ellipse cx="462" cy="336" rx="68" ry="8" fill="#0d0c0b"/>
+<path d="M404 240H520V334H494V288H430V334H404Z" fill="url(#st)"/>
+<rect x="404" y="240" width="116" height="5" fill="#7a7570"/>
+<rect x="432" y="254" width="60" height="16" rx="2" fill="url(#gl)"/>
+<path d="M450 270H474L462 282Z" fill="#242220"/>
+<rect x="426" y="294" width="72" height="6" fill="#242220"/>
+<!-- gateway -->
+<rect x="236" y="150" width="116" height="44" rx="6" fill="#f3eee8"/>
+<circle cx="252" cy="172" r="4" fill="#2f8f5b"/><circle cx="264" cy="172" r="4" fill="#2f8f5b"/>
+<!-- mqtt -->
+<path d="M352 164C390 150 418 128 440 108" fill="none" stroke="#ff6b1a" stroke-width="3" marker-end="url(#ah)"/>
+<!-- dashboard -->
+<rect x="448" y="28" width="134" height="128" rx="8" fill="#f3eee8"/>
+<rect x="448" y="28" width="134" height="24" rx="8" fill="#ff6b1a"/><rect x="448" y="44" width="134" height="8" fill="#ff6b1a"/>
+<path d="M466 118A30 30 0 0 1 526 118" fill="none" stroke="#d9d0c5" stroke-width="8"/>
+<path d="M466 118A30 30 0 0 1 515.1 94.9" fill="none" stroke="#ff6b1a" stroke-width="8"/>
+<rect x="538" y="80" width="8" height="38" fill="#121212" opacity=".35"/><rect x="550" y="74" width="8" height="44" fill="#121212" opacity=".6"/><rect x="562" y="68" width="8" height="50" fill="#121212"/>
+<rect x="458" y="130" width="114" height="18" rx="3" fill="#ffe2d2"/>
+<g font-family="Space Mono,monospace">
+<text x="457" y="45" font-size="11" font-weight="700" fill="#140800">OEE · LINE 2</text>
+<text x="496" y="116" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="24" fill="#121212">72%</text>
+<text x="537" y="132" font-size="9" fill="#121212">A P Q</text>
+<text x="464" y="143" font-size="9.5" fill="#b3420a">ANDON · M-07 STOP</text>
+<text x="294" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#121212">EDGE GATEWAY</text>
+<text x="376" y="132" font-size="13" font-weight="700" fill="#ff6b1a">MQTT</text>
+<text x="128" y="212" font-size="11" fill="#ffb385">FOCAS</text>
+<text x="298" y="236" font-size="11" fill="#ffb385">OPC-UA</text>
+<text x="392" y="214" font-size="11" fill="#ffb385">OPC-UA</text>
+<text x="44" y="370" font-size="12" font-weight="700" fill="#f3eee8">FANUC CNC</text>
+<text x="44" y="388" font-size="10" fill="#8d857d">MACHINING LINE</text>
+<text x="260" y="370" font-size="12" font-weight="700" fill="#f3eee8">ROBOTIC CELL</text>
+<text x="260" y="388" font-size="10" fill="#8d857d">FABRICATION</text>
+<text x="404" y="370" font-size="12" font-weight="700" fill="#f3eee8">PRESS BRAKE</text>
+<text x="404" y="388" font-size="10" fill="#8d857d">PLC CONTROLLED</text>
+</g>
+</svg>
+</div>
+</div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tr">
+<span>Requirement Gathering</span><span>BRD / FRD</span><span>User Stories</span><span>UAT</span><span>Agile / Scrum</span><span>MES / IIoT</span><span>OEE</span><span>WMS</span><span>QMS</span><span>Production Planning</span><span>OPC-UA · MQTT</span><span>SQL · Power BI</span>
+<span>Requirement Gathering</span><span>BRD / FRD</span><span>User Stories</span><span>UAT</span><span>Agile / Scrum</span><span>MES / IIoT</span><span>OEE</span><span>WMS</span><span>QMS</span><span>Production Planning</span><span>OPC-UA · MQTT</span><span>SQL · Power BI</span>
+</div></div>
+
+<section class="stats" aria-label="Key figures"><div class="wrap">
+<div><strong>5<i>+</i></strong><span>Years in business analysis</span></div>
+<div><strong>120<i>+</i></strong><span>Machines in connected scope</span></div>
+<div><strong>4</strong><span>Platform modules specified</span></div>
+<div><strong>40<i>+</i></strong><span>User stories on one project</span></div>
+</div></section>
+
+<section id="story" class="story band"><div class="wrap">
+<div>
+<div class="eye">The story</div>
+<h2>Engineer.<br>Analyst.<br><span>Translator.</span></h2>
+</div>
+<div>
+<p>I trained as a <b>mechanical engineer</b>, then spent my first years close to operations: shipping and customs documentation, and plant-maintenance data on an onsite project in Qatar. That's where I learned that the best software starts with how work is actually done on the floor.</p>
+<p>I moved into analysis, building <b>SAP-integrated data platforms and Power BI dashboards</b>, and then into manufacturing IT. At <b>Polycab</b> I led requirements for an in-house manufacturing operating system covering four modules: connected machines, warehouse, quality and production planning.</p>
+<p>Today at <b>ACTIN Technologies</b> I deliver connected-machine and warehouse solutions for enterprise manufacturers. I write the requirements, and I also stand next to the machine to understand them, and use AI tools to move faster from workshop notes to a reviewed BRD.</p>
+<div class="facts">
+<div><b>Domain</b>Manufacturing IT, Industry 4.0, supply chain</div>
+<div><b>Open to</b>BA roles, hybrid or remote</div>
+</div>
+</div>
+</div></section>
+
+<section id="work" class="work band"><div class="wrap">
+<div class="eye">Selected work</div>
+<h2>On the<br><span>shop floor</span></h2>
+<p class="small" style="margin:-10px 0 28px">Clients and confidential details are kept out. Diagrams and figures inside the case studies are illustrative.</p>
+
+<article class="proj">
+<div class="n">01</div>
+<div class="st">In progress · 2026 · ACTIN Technologies</div>
+<h3>Connected Machine &amp; OEE</h3>
+<p>Live machine monitoring for two enterprise manufacturers, across engine machining and heavy fabrication lines. Downtime captured at the source, OEE calculated the same way everywhere, and breakdowns escalated automatically.</p>
+<div class="tags"><span>IIoT</span><span>MES</span><span>OEE</span><span>Fanuc FOCAS</span><span>OPC-UA</span><span>MQTT</span><span>Andon</span><span>Gemba walks</span><span>User stories</span></div>
+<div class="kpis">
+<div><strong>120+</strong><span>Machines · 4 lines · 2 plants</span></div>
+<div><strong>40+</strong><span>User stories written</span></div>
+<div><strong>10%</strong><span>Target OEE improvement</span></div>
+</div>
+<details><summary>Read the case study</summary>
+<div class="cs">
+<div>
+<h4>Problem</h4><p>Downtime on paper, OEE in Excel days later, breakdowns escalated by phone with no timestamps.</p>
+<h4>What I did</h4><ul>
+<li>Gemba walks and workshops to map As-Is downtime capture</li>
+<li>Connectivity spec: FOCAS for Fanuc CNCs, OPC-UA for PLC equipment, MQTT from edge gateways</li>
+<li>OEE rules, loss categories, cycle time vs TAKT, machine-cluster capacity booking</li>
+<li>HMI reason capture, Andon escalation, Plant › Line › Machine dashboards</li>
+<li>Change requests with impact analysis on scope and timeline</li></ul>
+</div>
+<div>
+<h4>When a machine stops</h4>
+<div class="ladder">
+<div><b>0 min</b><span>Stop read from the controller</span></div>
+<div><b>2 min</b><span>Operator picks a reason on the HMI</span></div>
+<div><b>5 min</b><span>Andon to line supervisor</span></div>
+<div><b>15 min</b><span>Maintenance head</span></div>
+<div><b>30 min</b><span>Plant head</span></div>
+</div>
+<p class="small" style="margin-top:8px">Escalation by SMS, email and WhatsApp. Timings illustrative.</p>
+</div>
+</div>
+</details>
+</article>
+
+<article class="proj">
+<div class="n">02</div>
+<div class="st">2026 · ACTIN Technologies</div>
+<h3>Warehouse Management, Gate to Line</h3>
+<p>Raw and indirect material store feeding an assembly line. Every receipt matched to the purchase order before it becomes stock, and the right kit delivered to the line first in, first out.</p>
+<div class="tags"><span>WMS</span><span>GRN 3-way match</span><span>QR labelling</span><span>Bin management</span><span>FIFO kitting</span><span>ERP integration</span></div>
+<details><summary>Read the case study</summary>
+<div class="cs">
+<div>
+<h4>Problem</h4><p>Paper GRNs, unclear QA holds, material put away anywhere, wrong parts reaching the line.</p>
+<h4>What I did</h4><ul>
+<li>Led requirement gathering with stores, quality and ERP teams</li>
+<li>Inbound flow from ASN and gate entry to GRN with PO / ASN / GRN match</li>
+<li>Bin rules: fixed and variable bins, overflow, min/max replenishment</li>
+<li>FIFO kit-trolley picking, stores-to-WIP move orders, return to store</li>
+<li>KPIs: GRN-to-store time, FIFO failures, wrong-part issue</li></ul>
+</div>
+<div>
+<h4>To-Be inbound flow</h4>
+<div class="flow">
+<div><b>ASN</b>Supplier ships</div><div><b>Gate</b>Vehicle logged</div><div class="hl"><b>GRN</b>3-way match</div><div><b>Label</b>QR per pack</div>
+<div><b>QA</b>Accept · reject · hold</div><div><b>Put-away</b>Bin suggested</div><div><b>Kit</b>FIFO trolley</div><div><b>Line</b>Issued to WIP</div>
+</div>
+<p class="small" style="margin-top:8px">A GRN mismatch stops the receipt before stock is created.</p>
+</div>
+</div>
+</details>
+</article>
+
+<article class="proj">
+<div class="n">03</div>
+<div class="st">2024 – 2026 · Polycab India</div>
+<h3>Manufacturing Operating System</h3>
+<p>An in-house Industry 4.0 platform for cable and wire plants. I led requirements across four modules: connected machines with an IoT safety dashboard, warehouse, quality, and production planning.</p>
+<div class="tags"><span>Product</span><span>Connected Machine</span><span>WMS</span><span>QMS</span><span>NCR / CAPA</span><span>SPC</span><span>SAP MM / PM</span><span>Agile / Scrum</span><span>JIRA</span></div>
+<div class="kpis">
+<div><strong>22%</strong><span>Fewer safety incidents</span></div>
+<div><strong>3</strong><span>Plants in UAT, zero P1 defects</span></div>
+<div><strong>15+</strong><span>Cross-functional workshops</span></div>
+</div>
+</article>
+
+<article class="proj">
+<div class="n">04</div>
+<div class="st">2024 – 2026 · Polycab India</div>
+<h3>Production Planning: MTO, ATO, MTA, MTS</h3>
+<p>One planning method for every product meant excess stock on some items and late orders on others. I authored the BRD that gives each product the right method, with line-level capacity, buffers and forecasts.</p>
+<div class="tags"><span>Production planning</span><span>Scheduling</span><span>Capacity booking</span><span>Buffer management</span><span>Holt-Winters</span><span>OTIF / OTD</span></div>
+<details><summary>Read the case study</summary>
+<div class="cs">
+<div>
+<h4>What I did</h4><ul>
+<li>Categorised products by volume and frequency; set V/A/T/I industry type per line</li>
+<li>MTO / ATO: capacity booking, lead time, scheduling, order acceptance, full-kit check</li>
+<li>MTA: buffer norms, penetration, zones and replenishment priority, with a partner portal</li>
+<li>MTS: Holt-Winters forecast and phased season plans</li>
+<li>KPIs: OTIF, OTD, plan vs actual per line</li></ul>
+</div>
+<div>
+<h4>Which method for which product</h4>
+<div class="mx">
+<div class="h"></div><div class="h">Regular</div><div class="h">Irregular</div>
+<div class="h">High vol.</div><div class="a"><b>MTA</b>Buffer and replenish</div><div><b>MTS</b>Forecast to season plan</div>
+<div class="h">Low vol.</div><div><b>ATO</b>Assemble on order</div><div><b>MTO</b>Make on confirmed order</div>
+</div>
+<p class="small" style="margin-top:8px">Sample decision matrix.</p>
+</div>
+</div>
+</details>
+</article>
+
+<article class="proj">
+<div class="n">05</div>
+<div class="st">Earlier · Polycab · Aimchem</div>
+<h3>Export Automation &amp; Supply Chain Data</h3>
+<p>SAP SD to customs export workflows with HS code validation, and an SAP-integrated import tracking platform with Power BI dashboards and SQL reconciliation.</p>
+<div class="tags"><span>SAP SD</span><span>SAP BAPI</span><span>SQL</span><span>Power BI</span><span>API integration</span></div>
+<div class="kpis">
+<div><strong>35%</strong><span>Shorter export cycle time</span></div>
+<div><strong>18→7</strong><span>Days import lead time</span></div>
+<div><strong>99.5%</strong><span>Data accuracy after SQL validation</span></div>
+</div>
+</article>
+</div></section>
+
+<section id="samples" class="band"><div class="wrap">
+<div class="eye">Deliverables</div>
+<h2>What I<br><span>hand over</span></h2>
+<p class="small" style="margin:-10px 0 28px">Short extracts rebuilt for a generic plant. Names and figures are illustrative.</p>
+<div class="sgrid">
+<div class="sm">
+<div class="st">Wireframe</div>
+<h3>Operator downtime screen</h3>
+<svg viewBox="0 0 420 290" role="img" aria-label="Wireframe of a shop-floor tablet screen: the operator picks a downtime reason and can raise an Andon">
+<rect x="1" y="1" width="418" height="288" rx="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="16" y="16" width="388" height="38" rx="4" fill="#ff6b1a"/>
+<text x="28" y="40" font-family="Space Mono,monospace" font-size="12" font-weight="700" fill="#140800">M-07 · STOPPED 14:32 · 6 MIN</text>
+<text x="16" y="78" font-family="Space Mono,monospace" font-size="11" fill="currentColor" opacity=".7">SELECT REASON</text>
+<g font-family="Outfit,sans-serif" font-size="13" fill="currentColor">
+<rect x="16" y="88" width="122" height="42" rx="4" fill="none" stroke="currentColor" opacity=".5"/><text x="77" y="114" text-anchor="middle">Tool change</text>
+<rect x="149" y="88" width="122" height="42" rx="4" fill="none" stroke="currentColor" opacity=".5"/><text x="210" y="114" text-anchor="middle">No material</text>
+<rect x="282" y="88" width="122" height="42" rx="4" fill="currentColor"/><text x="343" y="108" text-anchor="middle" fill="var(--bg)">Breakdown</text><text x="343" y="123" text-anchor="middle" fill="var(--bg)">mechanical</text>
+<rect x="16" y="140" width="122" height="42" rx="4" fill="none" stroke="currentColor" opacity=".5"/><text x="77" y="159" text-anchor="middle">Breakdown</text><text x="77" y="174" text-anchor="middle">electrical</text>
+<rect x="149" y="140" width="122" height="42" rx="4" fill="none" stroke="currentColor" opacity=".5"/><text x="210" y="166" text-anchor="middle">Changeover</text>
+<rect x="282" y="140" width="122" height="42" rx="4" fill="none" stroke="currentColor" opacity=".5"/><text x="343" y="166" text-anchor="middle">Quality issue</text>
+</g>
+<rect x="16" y="200" width="255" height="36" rx="4" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/>
+<text x="28" y="223" font-family="Outfit,sans-serif" font-size="13" fill="currentColor" opacity=".6">Remark (optional)</text>
+<rect x="282" y="200" width="122" height="36" rx="4" fill="#ff6b1a"/>
+<text x="343" y="223" text-anchor="middle" font-family="Space Mono,monospace" font-size="12" font-weight="700" fill="#140800">RAISE ANDON</text>
+<text x="16" y="266" font-family="Outfit,sans-serif" font-size="12" fill="currentColor" opacity=".65">Big targets for gloved hands · one tap per reason · works offline</text>
+</svg>
+</div>
+
+<div class="sm">
+<div class="st">Calculation</div>
+<h3>OEE, worked example</h3>
+<div class="bars">
+<div class="r"><span>Availability</span><b>83.3%</b><div class="t"><i style="width:83.3%"></i></div><small>Run time 400 min ÷ planned 480 min</small></div>
+<div class="r"><span>Performance</span><b>90.0%</b><div class="t"><i style="width:90%"></i></div><small>Ideal cycle 0.8 min × 450 parts ÷ 400 min</small></div>
+<div class="r"><span>Quality</span><b>96.0%</b><div class="t"><i style="width:96%"></i></div><small>Good parts 432 ÷ total 450</small></div>
+<div class="r tot"><span><b>OEE</b></span><b>72.0%</b><div class="t"><i style="width:72%"></i></div><small>0.833 × 0.900 × 0.960 · a 10% relative gain takes this line to about 79%</small></div>
+</div>
+</div>
+
+<div class="sm">
+<div class="st">User story</div>
+<h3>Downtime reason at source</h3>
+<p>As a <b>machine operator</b>, I want to select a downtime reason on the HMI when my machine stops, so that losses are recorded at the source.</p>
+<code>Given M-07 has stopped for more than 60 s
+When the operator opens the HMI
+Then the stop shows start time and duration
+And one reason can be picked from the master
+And it is saved with operator ID and time</code>
+</div>
+
+<div class="sm">
+<div class="st">User story</div>
+<h3>GRN 3-way match</h3>
+<p>As a <b>stores executive</b>, I want each GRN checked against the PO and ASN, so that mismatched material never enters stock.</p>
+<code>Given PO 4500123 and ASN for 200 pcs
+When 180 pcs are counted at GRN
+Then the GRN is blocked: "Short by 20"
+And purchase is notified for a debit note</code>
+</div>
+
+<div class="sm wide">
+<div class="st">Traceability</div>
+<h3>RTM and UAT extract</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Req ID</th><th>Requirement</th><th>Story</th><th>Test case</th><th>UAT result</th></tr></thead>
+<tbody>
+<tr><td>CM-FR-012</td><td>Capture machine stop from controller signal</td><td>US-031</td><td>TC-101, TC-102</td><td class="pass">Pass</td></tr>
+<tr><td>CM-FR-015</td><td>Operator selects downtime reason on HMI</td><td>US-034</td><td>TC-110</td><td class="pass">Pass</td></tr>
+<tr><td>CM-FR-021</td><td>Escalate unacknowledged breakdown by level</td><td>US-040</td><td>TC-121</td><td class="fail">Fail: SMS not sent, defect D-58</td></tr>
+<tr><td>WMS-FR-004</td><td>Block GRN on PO / ASN quantity mismatch</td><td>US-007</td><td>TC-204</td><td class="pass">Pass</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<section id="career" class="band" style="background:var(--bg2)"><div class="wrap">
+<div class="eye">The career</div>
+<h2>Where<br><span>I've been</span></h2>
+<div class="tl">
+<div class="job"><div class="d">Jun 2026 — Present</div><h3>Business Analyst</h3><div class="c">ACTIN Technologies · Application Modernization</div>
+<ul><li>Connected Machine and OEE for two enterprise manufacturers: 120+ machines, 4 lines, 2 plants</li><li>WMS for an equipment assembly plant: inbound, bins, FIFO kitting, ERP integration</li><li>40+ user stories, FRDs, UAT scenarios and change requests with impact analysis</li></ul></div>
+<div class="job"><div class="d">Jun 2024 — May 2026</div><h3>Business Analyst</h3><div class="c">Polycab India · Manufacturing Operating System</div>
+<ul><li>Requirements for 4 modules: Connected Machine, WMS, QMS and Production Planning</li><li>IoT safety and compliance dashboard; 22% fewer safety incidents</li><li>UAT across 3 plants with zero P1 defects; export automation cut cycle time 35%</li></ul></div>
+<div class="job"><div class="d">Apr 2023 — Jun 2024</div><h3>Senior Analyst</h3><div class="c">Aimchem Ingredients · Supply chain platform</div>
+<ul><li>SAP warehouse and container-tracking integration; 99.5% data accuracy</li><li>Import lead time cut from 18 to 7 days</li></ul></div>
+<div class="job"><div class="d">Jan 2022 — Apr 2023</div><h3>Analyst</h3><div class="c">Kalavati Eco · Trade analytics platform</div>
+<ul><li>SAP-to-dashboard data rules, SQL validation, Power BI, UAT with 25+ defects resolved</li></ul></div>
+<div class="job"><div class="d">2018 — 2020</div><h3>Operations &amp; Data</h3><div class="c">Descon, Qatar (onsite) · Viva Bags and Packaging</div>
+<ul><li>Plant maintenance dashboards; predictive alerts cut emergency work orders 30%</li><li>500+ import/export shipments with 100% customs compliance</li></ul></div>
+<div class="job"><div class="d">2011 — 2017</div><h3>Mechanical Engineering</h3><div class="c">BE, Pune University · Diploma, MSBTE</div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="eye">By the numbers</div>
+<div class="nums">
+<div><strong>120+</strong><span>Machines in<br>connected scope</span></div>
+<div><strong>22%</strong><span>Fewer safety<br>incidents</span></div>
+<div><strong>35%</strong><span>Shorter export<br>cycle time</span></div>
+<div><strong>3</strong><span>Plants in UAT,<br>zero P1 defects</span></div>
+<div><strong>99.5%</strong><span>Data accuracy<br>after validation</span></div>
+<div><strong>40+</strong><span>User stories<br>on one project</span></div>
+</div>
+</div></section>
+
+<section id="stack" class="band" style="background:var(--bg2)"><div class="wrap">
+<div class="eye">The stack</div>
+<h2>Tools &amp;<br><span>methods</span></h2>
+<div class="stk">
+<div><small>Analysis</small><b>Requirements</b><span>Requirement gathering · BRD / FRD · User stories · Acceptance criteria</span></div>
+<div><small>Analysis</small><b>Process</b><span>BPMN 2.0 · As-Is / To-Be · Fit-gap · Gemba walks</span></div>
+<div><small>Analysis</small><b>Validation</b><span>RTM · UAT · Defect triage · Change requests</span></div>
+<div><small>Delivery</small><b>Agile tools</b><span>JIRA · Confluence · Azure DevOps · Scrum</span></div>
+<div><small>Data</small><b>SQL &amp; Power BI</b><span>Power Query · Advanced Excel · ETL</span></div>
+<div><small>Design</small><b>Figma</b><span>Wireframes · Prototypes · Screen flows</span></div>
+<div><small>AI</small><b>Claude</b><span>AI-assisted requirement analysis and drafting</span></div>
+<div><small>ERP</small><b>SAP integration</b><span>S/4HANA MM · SD · PP · PM · BAPI</span></div>
+<div><small>Industrial</small><b>IIoT</b><span>OPC-UA · MQTT · Fanuc FOCAS · Edge gateways · IT/OT</span></div>
+<div><small>Industrial</small><b>MES &amp; OEE</b><span>Downtime · MTTR / MTBF · Andon · Digital twin</span></div>
+<div><small>Industrial</small><b>WMS &amp; QMS</b><span>GRN · Bins · FIFO · IQC / IPQC · NCR / CAPA · SPC</span></div>
+<div><small>Industrial</small><b>Planning</b><span>MTO · ATO · MTA · MTS · Scheduling · Forecasting</span></div>
+</div>
+</div></section>
+
+<section id="contact" class="contact band"><div class="wrap">
+<div class="eye">Let's work together</div>
+<h2>Let's<br><span>talk.</span></h2>
+<p>Open to Business Analyst roles in manufacturing IT, MES / IIoT and supply chain, remote or hybrid.</p>
+<div class="mail">bhoiteyogeshv@gmail.com</div>
+<div class="btns"><a class="btn o" href="mailto:bhoiteyogeshv@gmail.com">Email me</a><a class="btn" href="https://linkedin.com/in/yogesh-bhoite1">LinkedIn</a></div>
+<div class="foot"><span>© 2026 Yogesh Bhoite · Maharashtra, India</span><span>Business Analyst · Manufacturing IT</span></div>
+</div></section>
+
+</body>
+</html>
